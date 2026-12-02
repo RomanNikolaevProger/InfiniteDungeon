@@ -62,6 +62,45 @@ public class GameWindow extends JFrame implements KeyListener {
                         GP.Class = 2;
                         repaint();
                     }
+                } else if (GP.StageID == -1) {
+                    if (GP.PortalMenuOpened) {
+                        if (MouseXR > 771 && MouseXR < 896 && MouseYR > 705 && MouseYR < 781) {
+                            GP.GenerateDungeon();
+                            GP.SetTiles();
+                            GP.text.clear();
+                            GP.PortalMenuOpened = false;
+                            repaint();
+                        }
+                        if (MouseXR > 960 && MouseXR < 1085 && MouseYR > 705 && MouseYR < 781) {
+                            GP.text.clear();
+                            GP.PortalMenuOpened = false;
+                            repaint();
+                        }
+                    }
+                    if (GP.AlchemistMenuOpened) {
+                        if (MouseXR > 771 && MouseXR < 896 && MouseYR > 705 && MouseYR < 781) {
+                            GP.text.clear();
+                            GP.AlchemistMenuOpened = false;
+                            repaint();
+                        }
+                        if (MouseXR > 960 && MouseXR < 1085 && MouseYR > 705 && MouseYR < 781) {
+                            GP.text.clear();
+                            GP.AlchemistMenuOpened = false;
+                            repaint();
+                        }
+                    }
+                    if (GP.LittleVampireMenuOpened) {
+                        if (MouseXR > 771 && MouseXR < 896 && MouseYR > 705 && MouseYR < 781) {
+                            GP.text.clear();
+                            GP.LittleVampireMenuOpened = false;
+                            repaint();
+                        }
+                        if (MouseXR > 960 && MouseXR < 1085 && MouseYR > 705 && MouseYR < 781) {
+                            GP.text.clear();
+                            GP.LittleVampireMenuOpened = false;
+                            repaint();
+                        }
+                    }
                 }
             }
         }
@@ -85,7 +124,7 @@ public class GameWindow extends JFrame implements KeyListener {
 
     public GameWindow(GameProcessor GPlink) throws IOException {
         setSize(1920,1080);
-        setTitle("EVERCELL");
+        setTitle("Infinite Dungeon");
         setVisible(true);
         this.GP = GPlink;
         Painter cp = new Painter(GPlink,this);
@@ -121,6 +160,9 @@ public class GameWindow extends JFrame implements KeyListener {
         if (e.getKeyCode() == KeyEvent.VK_E) {
             GP.PressedE = true;
         }
+        if (e.getKeyCode() == KeyEvent.VK_X) {
+            GP.PressedX = true;
+        }
     }
 
     @Override
@@ -142,6 +184,9 @@ public class GameWindow extends JFrame implements KeyListener {
         }
         if (e.getKeyCode() == KeyEvent.VK_E) {
             GP.PressedE = false;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_X) {
+            GP.PressedX = false;
         }
     }
 

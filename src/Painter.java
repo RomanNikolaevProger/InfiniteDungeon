@@ -3,6 +3,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Painter extends JPanel{
 
@@ -23,6 +25,9 @@ public class Painter extends JPanel{
     Image ClassMelees = ImageIO.read(new File("src/assets/textures/gui/ClassMelees.png"));
     Image ClassRangeds = ImageIO.read(new File("src/assets/textures/gui/ClassRangeds.png"));
     Image ClassMagics = ImageIO.read(new File("src/assets/textures/gui/ClassMages.png"));
+    Image DialogueMenu = ImageIO.read(new File("src/assets/textures/gui/DialogueMenu.png"));
+    Image YesButton = ImageIO.read(new File("src/assets/textures/gui/YesButton.png"));
+    Image NoButton = ImageIO.read(new File("src/assets/textures/gui/NoButton.png"));
     Image Block = ImageIO.read(new File("src/assets/textures/tiles/Block.png"));
     Image Wall = ImageIO.read(new File("src/assets/textures/tiles/Wall.png"));
     Image Floor = ImageIO.read(new File("src/assets/textures/tiles/Floor.png"));
@@ -37,7 +42,13 @@ public class Painter extends JPanel{
     Image Portal = ImageIO.read(new File("src/assets/textures/tiles/Portal.png"));
     Image ChestOpened = ImageIO.read(new File("src/assets/textures/tiles/ChestOpened.png"));
     Image ChestClosed = ImageIO.read(new File("src/assets/textures/tiles/ChestClosed.png"));
-    Image[] TileImages = {Block,Wall,Floor,WallTopDown,WallTopLeft,WallTopUp,WallTopRight,WallTopLeftDown,WallTopLeftUp,WallTopRightDown,WallTopRightUp,Portal,ChestClosed,ChestOpened};
+    Image SoulTraderBottom = ImageIO.read(new File("src/assets/textures/tiles/SoulTraderBottom.png"));
+    Image SoulTraderTop = ImageIO.read(new File("src/assets/textures/tiles/SoulTraderTop.png"));
+    Image AlchemistBottom = ImageIO.read(new File("src/assets/textures/tiles/AlchemistBottom.png"));
+    Image AlchemistTop = ImageIO.read(new File("src/assets/textures/tiles/AlchemistTop.png"));
+    Image VampireBottom = ImageIO.read(new File("src/assets/textures/tiles/VampireBottom.png"));
+    Image VampireTop = ImageIO.read(new File("src/assets/textures/tiles/VampireTop.png"));
+    Image[] TileImages = {Block,Wall,Floor,WallTopDown,WallTopLeft,WallTopUp,WallTopRight,WallTopLeftDown,WallTopLeftUp,WallTopRightDown,WallTopRightUp,Portal,ChestClosed,ChestOpened,SoulTraderBottom,SoulTraderTop,AlchemistBottom,AlchemistTop,VampireBottom,VampireTop};
     Image PlayerStand = ImageIO.read(new File("src/assets/textures/entities/PlayerStand.png"));
 
 
@@ -100,6 +111,20 @@ public class Painter extends JPanel{
                     }
                 }
                 g.drawImage(PlayerStand,(int)Math.round(GP.PlayerX-26),(int)Math.round(GP.PlayerY-56),null);
+
+                if (GP.PortalMenuOpened || GP.AlchemistMenuOpened || GP.ManekiNekoMenuOpened || GP.PandoraBoxMenuOpened || GP.CampfireMenuOpened || GP.BlacksmithMenuOpened || GP.CultistMenuOpened || GP.LittleVampireMenuOpened || GP.SoulTraderMenuOpened || GP.SomethingMenuOpened) {
+                    g.drawImage(DialogueMenu,28,90,null);
+                    if (!GP.SoulTraderMenuOpened && !GP.BlacksmithMenuOpened) {
+                        g.drawImage(YesButton,771,705,null);
+                        g.drawImage(NoButton,960,705,null);
+                    }
+                }
+                List<LetterOnDisplay> text = GP.text;
+                for (int i = 0; i < text.size(); i++) {
+                    LetterOnDisplay tmp = text.get(i);
+                    g.drawImage(tmp.Letter,tmp.X,tmp.Y,30,36,null);
+                }
+
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
