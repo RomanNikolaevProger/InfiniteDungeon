@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.ArrayList;
@@ -69,9 +68,9 @@ class DungeonGenerator {
                 UpExit = RoomExits[arr[y-1][x]][2];
             }
             queue.removeFirst();
-            int m = random.nextInt(45)+15;
+            int m = random.nextInt(60)+15;
             while (!((RoomExits[m][0]==UpExit || UpExit == -1) && (RoomExits[m][1]==RightExit || RightExit == -1) && (RoomExits[m][2]==DownExit || DownExit == -1) && (RoomExits[m][3]==LeftExit || LeftExit == -1))) {
-                m = random.nextInt(45)+15;
+                m = random.nextInt(60)+15;
             }
             arr[y][x] = m;
             if (RoomExits[m][0]==1 && arr[y-1][x]==-1 && !(IsInList(queue,new int[]{y-1,x}))) {
@@ -161,6 +160,21 @@ class DungeonGenerator {
             {0,1,1,0},
             {0,0,1,1},
             {0,1,0,1},
+            {1,0,0,0},
+            {0,1,0,0},
+            {0,0,1,0},
+            {0,0,0,1},
+            {1,1,1,1},
+            {0,1,1,1},
+            {1,0,1,1},
+            {1,1,0,1},
+            {1,1,1,0},
+            {0,0,1,1},
+            {0,1,0,1},
+            {0,1,1,0},
+            {1,0,0,1},
+            {1,0,1,0},
+            {1,1,0,0},
             {1,0,0,0},
             {0,1,0,0},
             {0,0,1,0},
